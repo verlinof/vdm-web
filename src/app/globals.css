@@ -211,6 +211,18 @@ body {
   animation: waveSlide 30s linear infinite reverse;
 }
 
+/* Warm coastal sand surface with subtle organic grain texture */
+.sand-band {
+  position: relative;
+  background-color: #f8eed4;
+  background-image:
+    radial-gradient(rgba(168, 128, 62, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(140, 102, 42, 0.055) 0.9px, transparent 0),
+    linear-gradient(180deg, #faf1db 0%, #f5e5c2 52%, #f9efd8 100%);
+  background-size: 26px 26px, 19px 19px, 100% 100%;
+  background-position: 0 0, 11px 9px, 0 0;
+}
+
 /* Gentle buoyant bobbing (terombang-ambing di atas ombak) — GPU transform only */
 @keyframes oceanBob {
   0%,

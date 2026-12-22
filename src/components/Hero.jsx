@@ -36,7 +36,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto max-w-[1360px] px-6 pt-12 pb-6 sm:px-10 sm:pt-16">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className="hero-enter hero-enter-delay-1 max-w-xs text-[14px] leading-relaxed text-[#526A76] lg:col-span-3">
-            A lightweight Windows download manager built with Go &amp; Wails v2 —
+            A lightweight download manager for Windows &amp; macOS built with Go &amp; Wails v2 —
             fast parallel chunks, quiet tray workflow, zero bloat.
           </div>
 
@@ -65,16 +65,23 @@ export default function Hero() {
                 className="ink-btn h-11 px-5 text-sm font-semibold"
               >
                 <Download className="h-4 w-4" />
-                <span>Download for Windows</span>
+                <span>Windows (.exe)</span>
+              </a>
+              <a
+                href={VERNO_DOWNLOADS.macDmg.url}
+                className="aqua-btn h-11 px-5 text-sm font-semibold"
+              >
+                <Download className="h-4 w-4" />
+                <span>macOS (.dmg)</span>
               </a>
               <a
                 href={VERNO_REPO_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="ghost-btn h-11 px-5 text-sm font-semibold"
+                className="ghost-btn h-11 px-4 text-sm font-semibold"
               >
                 <GitHubIcon className="h-4 w-4" />
-                <span>View on GitHub</span>
+                <span>GitHub</span>
               </a>
             </div>
           </div>
@@ -117,19 +124,22 @@ export default function Hero() {
                   Verno {VERNO_DOWNLOADS.version}
                 </div>
                 <div className="text-[12px] text-[#526A76]">
-                  Windows 10 / 11 · WebView2
+                  Windows &amp; macOS Universal
                 </div>
               </div>
             </div>
             <div className="mt-3.5 flex items-center justify-between border-t border-[#E8F0F3] pt-3">
-              <span className="font-mono text-[11px] text-[#526A76]">
-                {VERNO_DOWNLOADS.portable.size} zip
-              </span>
+              <a
+                href={VERNO_DOWNLOADS.macDmg.url}
+                className="font-mono text-[11px] font-medium text-[#0284C7] hover:text-[#0B2D3E]"
+              >
+                macOS .dmg
+              </a>
               <a
                 href={VERNO_DOWNLOADS.installer.url}
                 className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0D9488] transition-colors hover:text-[#0B1D26]"
               >
-                <span>Get Setup</span>
+                <span>Win Setup</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>

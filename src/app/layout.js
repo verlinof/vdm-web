@@ -38,11 +38,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   title: 'Verno Download Manager — Fast, Quiet, Native',
   description:
-    'A lightweight Windows desktop download manager built with Go and Wails v2, featuring up to 16 parallel connections, atomic pause/resume persistence, and private browser integration.',
-  icons: {
-    icon: '/verno-icon.png',
-    apple: '/verno-icon.png',
-  },
+    'A lightweight Windows and macOS desktop download manager built with Go and Wails v2, featuring up to 16 parallel connections, atomic pause/resume persistence, and private browser integration.',
   openGraph: {
     title: 'Verno Download Manager',
     description:

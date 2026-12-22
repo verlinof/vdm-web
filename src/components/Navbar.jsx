@@ -8,8 +8,8 @@ const NAV_LINKS = [
   { href: '#engine', label: 'Engine' },
   { href: '#features', label: 'Features' },
   { href: '#browser', label: 'Browser' },
-  { href: '#codebase', label: 'Codebase' },
-  { href: '#setup', label: 'Setup' },
+  { href: '#setup', label: 'Install' },
+  { href: '#releases', label: 'Downloads' },
 ]
 
 export default function Navbar() {

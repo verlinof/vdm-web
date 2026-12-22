@@ -48,7 +48,7 @@ export default function Features() {
     <section id="features" className="relative px-3 py-6 sm:px-6">
       {/* Bright sunlit tropical lagoon block */}
       <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[26px] border border-[#CAE7EE] bg-gradient-to-br from-[#E2F5FA] via-[#ECF9FC] to-[#E6F8F3] text-[#0B2D3E] sm:rounded-[32px]">
-        <SectionRule index="02/05" label="Core capabilities" />
+        <SectionRule index="02/04" label="Core capabilities" />
 
         <div className="mx-auto max-w-[1360px] px-6 pt-10 pb-8 sm:px-10 sm:pt-14 sm:pb-12">
           <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end" y={18}>

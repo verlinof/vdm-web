@@ -58,14 +58,15 @@ export default function ChunkSimulator() {
 
   const downloadedMb = (overallProgress / 100) * TOTAL_MB
   const isComplete = overallProgress >= 99.99
+  const isAnimating = running && !isComplete
 
   const activeSpeed = useMemo(() => {
-    if (!running || isComplete) return 0
+    if (!isAnimating) return 0
     return 10.5 * (1 + Math.log2(Math.min(effectiveConnections, 16)) * 0.62)
-  }, [running, isComplete, effectiveConnections])
+  }, [isAnimating, effectiveConnections])
 
   useEffect(() => {
-    if (!running) return
+    if (!isAnimating) return
     lastRef.current = performance.now()
     let active = true
 
@@ -91,13 +92,7 @@ export default function ChunkSimulator() {
       active = false
       cancelAnimationFrame(rafRef.current)
     }
-  }, [running])
-
-  useEffect(() => {
-    if (running && isComplete) {
-      setRunning(false)
-    }
-  }, [running, isComplete])
+  }, [isAnimating])
 
   const handleToggleRun = () => {
     if (isComplete) {
@@ -110,7 +105,7 @@ export default function ChunkSimulator() {
 
   return (
     <section id="engine" className="relative bg-white pb-20 sm:pb-28">
-      <SectionRule index="01/05" label="Multi-connection engine" />
+      <SectionRule index="01/04" label="Multi-connection engine" />
       <GridNodes />
 
       <div className="mx-auto max-w-[1360px] px-6 pt-10 sm:px-10 sm:pt-14">
@@ -190,9 +185,9 @@ export default function ChunkSimulator() {
                 onClick={handleToggleRun}
                 className="aqua-btn h-10 px-4 text-[13px] font-semibold"
               >
-                {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                {isAnimating ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                 <span>
-                  {running
+                  {isAnimating
                     ? 'Pause'
                     : isComplete
                       ? 'Replay'

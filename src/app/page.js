@@ -3,7 +3,7 @@ import Hero from '@/components/Hero'
 import ChunkSimulator from '@/components/ChunkSimulator'
 import Features from '@/components/Features'
 import InterceptFlow from '@/components/InterceptFlow'
-import Architecture from '@/components/Architecture'
+import InstallGuide from '@/components/InstallGuide'
 import SetupAndReleases from '@/components/SetupAndReleases'
 import Footer from '@/components/Footer'
 
@@ -30,7 +30,7 @@ export default function Home() {
         <ChunkSimulator />
         <Features />
         <InterceptFlow />
-        <Architecture />
+        <InstallGuide />
         <SetupAndReleases />
       </main>
 

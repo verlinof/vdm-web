@@ -1,5 +1,4 @@
 import { VERNO_AUTHOR_URL, VERNO_RELEASES_URL, VERNO_REPO_URL } from '@/data/verno'
-import BrightWaves from './BrightWaves'
 import GitHubIcon from './GitHubIcon'
 
 export default function Footer() {
@@ -41,7 +40,7 @@ export default function Footer() {
             <li><a href="#engine" className="hover:text-[#0D9488]">Engine</a></li>
             <li><a href="#features" className="hover:text-[#0D9488]">Features</a></li>
             <li><a href="#browser" className="hover:text-[#0D9488]">Browser flow</a></li>
-            <li><a href="#codebase" className="hover:text-[#0D9488]">Codebase</a></li>
+            <li><a href="#setup" className="hover:text-[#0D9488]">Install guide</a></li>
           </ul>
         </div>
 
@@ -84,14 +83,6 @@ export default function Footer() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white via-white/75 to-transparent"
         />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0">
-          <BrightWaves
-            backColor="rgba(255, 255, 255, 0.2)"
-            midColor="rgba(56, 189, 248, 0.14)"
-            frontColor="rgba(255, 255, 255, 0.34)"
-            heightClass="h-10 sm:h-14"
-          />
-        </div>
       </div>
     </footer>
   )

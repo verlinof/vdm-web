@@ -1,18 +1,16 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowUpRight, Check, Copy, Download, Package, Terminal } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Download, Package } from 'lucide-react'
 import {
   RELEASES,
-  SETUP_COMMANDS,
   VERNO_DOWNLOADS,
   VERNO_RELEASES_URL,
 } from '@/data/verno'
-import { GridNodes, SectionRule } from './SectionRule'
 import BrightWaves from './BrightWaves'
 import Reveal from './Reveal'
 
-function CopyButton({ value, label = 'Copy', dark = false }) {
+function CopyButton({ value, label = 'Copy' }) {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = async () => {
@@ -29,15 +27,11 @@ function CopyButton({ value, label = 'Copy', dark = false }) {
     <button
       type="button"
       onClick={handleCopy}
-      className={`pressable inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[12px] font-medium ${
-        dark
-          ? 'border-white/16 bg-white/8 text-[#DCF4F8] hover:bg-white/14'
-          : 'border-[#D5E3E8] bg-white text-[#2C4653] hover:border-[#9EC1CD]'
-      }`}
+      className="pressable inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#D5E3E8] bg-white px-2.5 py-1 text-[12px] font-medium text-[#2C4653] hover:border-[#9EC1CD]"
     >
       {copied ? (
         <>
-          <Check className={`h-3.5 w-3.5 ${dark ? 'text-[#5CE1CE]' : 'text-[#0D9488]'}`} />
+          <Check className="h-3.5 w-3.5 text-[#0D9488]" />
           <span>Copied</span>
         </>
       ) : (
@@ -50,126 +44,33 @@ function CopyButton({ value, label = 'Copy', dark = false }) {
   )
 }
 
-function CommandBlock({ label, command }) {
-  return (
-    <div className="rounded-xl border border-[#DCE8EC] bg-[#F7FBFC] p-4">
-      <div className="mb-2 flex items-center justify-between gap-3">
-        <span className="text-[12px] font-medium text-[#526A76]">{label}</span>
-        <CopyButton value={command} />
-      </div>
-      <code className="block overflow-x-auto font-mono text-[13px] text-[#0B1D26]">
-        {command}
-      </code>
-    </div>
-  )
-}
-
 export default function SetupAndReleases() {
-  const [tab, setTab] = useState('user')
+  const [platform, setPlatform] = useState('windows')
+
+  const primaryAsset = platform === 'windows' ? VERNO_DOWNLOADS.installer : VERNO_DOWNLOADS.macDmg
+  const secondaryAsset = platform === 'windows' ? VERNO_DOWNLOADS.portable : VERNO_DOWNLOADS.macZip
 
   return (
     <>
-      {/* Setup section on crisp white grid */}
-      <section id="setup" className="relative bg-white pb-16 sm:pb-24">
-        <SectionRule index="05/05" label="Setup & changelog" />
-        <GridNodes />
-
-        <div className="mx-auto max-w-[1360px] px-6 pt-10 sm:px-10 sm:pt-14">
-          <Reveal className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.95] font-bold tracking-[-0.045em] text-[#0B1D26]">
-                Quick setup
-              </h2>
-              <p className="mt-3 max-w-lg text-[15px] text-[#526A76]">
-                Install the Windows package in seconds or compile Verno from source.
-              </p>
-            </div>
-
-            <div
-              role="tablist"
-              aria-label="Setup mode"
-              className="inline-flex w-fit rounded-[10px] border border-[#DCE8EC] bg-[#F5FAFC] p-1"
+      {/* Minimal release changelog */}
+      <section className="relative bg-white pb-16 sm:pb-20">
+        <div className="mx-auto max-w-[1360px] px-6 sm:px-10">
+          <Reveal className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <h2 className="text-2xl font-bold tracking-[-0.03em] text-[#0B2D3E] sm:text-3xl">
+              Recent releases
+            </h2>
+            <a
+              href={VERNO_RELEASES_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0D9488] transition-colors hover:text-[#0284C7]"
             >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={tab === 'user'}
-                onClick={() => setTab('user')}
-                className={`pressable rounded-[7px] px-4 py-1.5 text-[13px] font-semibold ${
-                  tab === 'user'
-                    ? 'bg-[#0284C7] text-white shadow-[0_4px_12px_-4px_rgba(2,132,199,0.6)]'
-                    : 'text-[#526A76] hover:text-[#0B2D3E]'
-                }`}
-              >
-                End User
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={tab === 'dev'}
-                onClick={() => setTab('dev')}
-                className={`pressable rounded-[7px] px-4 py-1.5 text-[13px] font-semibold ${
-                  tab === 'dev'
-                    ? 'bg-[#0284C7] text-white shadow-[0_4px_12px_-4px_rgba(2,132,199,0.6)]'
-                    : 'text-[#526A76] hover:text-[#0B2D3E]'
-                }`}
-              >
-                From Source
-              </button>
-            </div>
+              <span>Full changelog on GitHub</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </Reveal>
 
-          <Reveal delay={70} y={16} className="mt-8 rounded-[20px] border border-[#DCE8EC] bg-white p-6 sm:p-8">
-            {tab === 'user' ? (
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-                <div>
-                  <h3 className="text-[17px] font-bold text-[#0B1D26]">
-                    1. Launch the desktop app
-                  </h3>
-                  <ul className="mt-3.5 space-y-2.5 text-[14px] leading-relaxed text-[#4D6673]">
-                    <li>Windows 10 / 11 (Microsoft Edge WebView2 Runtime is built in).</li>
-                    <li>
-                      Run <code className="rounded bg-[#F0F7FA] px-1.5 py-0.5 font-mono text-[12px] text-[#0B1D26]">VernoDownloadManagerSetup.exe</code> or extract the portable zip.
-                    </li>
-                    <li>
-                      Closing the window minimizes to the system tray. Right-click the tray icon and choose Quit to exit.
-                    </li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="text-[17px] font-bold text-[#0B1D26]">
-                    2. Load the browser extension
-                  </h3>
-                  <ol className="mt-3.5 list-inside list-decimal space-y-2.5 text-[14px] leading-relaxed text-[#4D6673]">
-                    <li>
-                      Open <code className="font-mono text-[12px] text-[#0B1D26]">chrome://extensions</code>, <code className="font-mono text-[12px] text-[#0B1D26]">edge://extensions</code>, or <code className="font-mono text-[12px] text-[#0B1D26]">brave://extensions</code>.
-                    </li>
-                    <li>Turn on Developer mode.</li>
-                    <li>Click Load unpacked and select the <code className="font-mono text-[12px] text-[#0B1D26]">extension/</code> folder.</li>
-                    <li>Check the Verno toolbar popup to confirm status shows Connected.</li>
-                  </ol>
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                <div className="flex items-center gap-2 text-[13px] text-[#526A76]">
-                  <Terminal className="h-4 w-4 text-[#0D9488]" />
-                  <span>Requires Go 1.24+, Node.js, and pnpm (Inno Setup optional).</span>
-                </div>
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                  <CommandBlock label="Dev run" command={SETUP_COMMANDS.devRun} />
-                  <CommandBlock label="Tests" command={SETUP_COMMANDS.runTests} />
-                  <CommandBlock label="Frontend build" command={SETUP_COMMANDS.buildFrontend} />
-                  <CommandBlock label="Windows binary" command={SETUP_COMMANDS.buildExe} />
-                </div>
-                <CommandBlock label="Installer package" command={SETUP_COMMANDS.buildInstaller} />
-              </div>
-            )}
-          </Reveal>
-
-          {/* Minimal changelog rows */}
-          <Reveal delay={100} y={16} className="mt-10 divide-y divide-[#E6EEF1] border-t border-b border-[#E6EEF1]">
+          <Reveal delay={70} y={16} className="mt-6 divide-y divide-[#E6EEF1] border-t border-b border-[#E6EEF1]">
             {RELEASES.map((release) => (
               <div
                 key={release.version}
@@ -185,7 +86,7 @@ export default function SetupAndReleases() {
                   <div className="mt-1 text-[12px] text-[#647D89]">{release.date}</div>
                 </div>
                 <div className="md:col-span-9">
-                  <h3 className="text-[16px] font-bold text-[#0B1D26]">
+                  <h3 className="text-[16px] font-bold text-[#0B2D3E]">
                     {release.title}
                   </h3>
                   <ul className="mt-2 space-y-1.5 text-[14px] leading-relaxed text-[#526A76]">
@@ -200,7 +101,7 @@ export default function SetupAndReleases() {
         </div>
       </section>
 
-      {/* Second bright sunny island — Downloads (warm sky & turquoise cove) */}
+      {/* Bright sunny downloads island */}
       <section id="releases" className="px-3 pb-10 sm:px-6">
         <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[26px] border border-[#C6E6EE] bg-gradient-to-br from-[#DDF3FA] via-[#EAF8FB] to-[#FDF5E4] text-[#0B2D3E] sm:rounded-[32px]">
           <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-10 px-6 py-14 sm:px-10 sm:py-20 lg:grid-cols-12">
@@ -216,17 +117,53 @@ export default function SetupAndReleases() {
               </h2>
               <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-[#456777]">
                 Latest release {VERNO_DOWNLOADS.version} ({VERNO_DOWNLOADS.publishedAt}).
-                Choose the Windows installer or grab the portable archive.
+                Available for Windows and macOS Universal (Apple Silicon &amp; Intel).
               </p>
-              <a
-                href={VERNO_RELEASES_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0D9488] transition-colors hover:text-[#0284C7]"
+
+              <div
+                role="tablist"
+                aria-label="Download platform"
+                className="mt-6 inline-flex rounded-[10px] border border-[#C3E1EB] bg-white/85 p-1 backdrop-blur-sm"
               >
-                <span>See all releases on GitHub</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={platform === 'windows'}
+                  onClick={() => setPlatform('windows')}
+                  className={`pressable rounded-[7px] px-4 py-1.5 text-[13px] font-semibold ${
+                    platform === 'windows'
+                      ? 'bg-[#0284C7] text-white shadow-[0_4px_12px_-4px_rgba(2,132,199,0.6)]'
+                      : 'text-[#456777] hover:text-[#0B2D3E]'
+                  }`}
+                >
+                  Windows
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={platform === 'macos'}
+                  onClick={() => setPlatform('macos')}
+                  className={`pressable rounded-[7px] px-4 py-1.5 text-[13px] font-semibold ${
+                    platform === 'macos'
+                      ? 'bg-[#0D9488] text-white shadow-[0_4px_12px_-4px_rgba(13,148,136,0.6)]'
+                      : 'text-[#456777] hover:text-[#0B2D3E]'
+                  }`}
+                >
+                  macOS
+                </button>
+              </div>
+
+              <div>
+                <a
+                  href={VERNO_RELEASES_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0D9488] transition-colors hover:text-[#0284C7]"
+                >
+                  <span>See all releases on GitHub</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
             </Reveal>
 
             <Reveal delay={80} scale={0.98} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
@@ -237,20 +174,26 @@ export default function SetupAndReleases() {
                       <Download className="h-5 w-5" />
                     </span>
                     <span className="rounded-full bg-[#E6F7F5] px-2.5 py-1 text-[11px] font-semibold text-[#0F766E]">
-                      Recommended
+                      Recommended · {primaryAsset.size}
                     </span>
                   </div>
-                  <h3 className="mt-4 text-[18px] font-bold">Windows Installer</h3>
+                  <h3 className="mt-4 text-[18px] font-bold">{primaryAsset.label}</h3>
                   <p className="mt-1.5 text-[13px] leading-relaxed text-[#526A76]">
-                    Shortcuts, optional startup entry, and bundled extension folder.
+                    {primaryAsset.notes}
                   </p>
+                  <div className="mt-4 flex items-center justify-between gap-2 rounded-lg border border-[#D8EBF0] bg-[#F3FAFC] px-3 py-2">
+                    <span className="truncate font-mono text-[11px] text-[#4A6B7A]">
+                      {primaryAsset.sha256}
+                    </span>
+                    <CopyButton value={primaryAsset.sha256} label="SHA" />
+                  </div>
                 </div>
                 <a
-                  href={VERNO_DOWNLOADS.installer.url}
+                  href={primaryAsset.url}
                   className="ink-btn mt-6 h-11 w-full text-[13px] font-semibold"
                 >
                   <Download className="h-4 w-4" />
-                  <span>Download Setup (.exe)</span>
+                  <span>{platform === 'windows' ? 'Download Setup (.exe)' : 'Download DMG (.dmg)'}</span>
                 </a>
               </div>
 
@@ -261,26 +204,26 @@ export default function SetupAndReleases() {
                       <Package className="h-5 w-5" />
                     </span>
                     <span className="font-mono text-[12px] text-[#526A76]">
-                      {VERNO_DOWNLOADS.portable.size}
+                      {secondaryAsset.size}
                     </span>
                   </div>
-                  <h3 className="mt-4 text-[18px] font-bold">Portable Archive</h3>
+                  <h3 className="mt-4 text-[18px] font-bold">{secondaryAsset.label}</h3>
                   <p className="mt-1.5 text-[13px] leading-relaxed text-[#526A76]">
-                    Standalone executable with <code className="font-mono text-[12px]">extension/</code> and README.
+                    {secondaryAsset.notes}
                   </p>
                   <div className="mt-4 flex items-center justify-between gap-2 rounded-lg border border-[#D8EBF0] bg-[#F3FAFC] px-3 py-2">
                     <span className="truncate font-mono text-[11px] text-[#4A6B7A]">
-                      {VERNO_DOWNLOADS.portable.sha256}
+                      {secondaryAsset.sha256}
                     </span>
-                    <CopyButton value={VERNO_DOWNLOADS.portable.sha256} label="SHA" />
+                    <CopyButton value={secondaryAsset.sha256} label="SHA" />
                   </div>
                 </div>
                 <a
-                  href={VERNO_DOWNLOADS.portable.url}
+                  href={secondaryAsset.url}
                   className="aqua-btn mt-6 h-11 w-full text-[13px] font-semibold"
                 >
                   <Download className="h-4 w-4" />
-                  <span>Download Portable (.zip)</span>
+                  <span>{platform === 'windows' ? 'Download Portable (.zip)' : 'Download macOS (.zip)'}</span>
                 </a>
               </div>
             </Reveal>

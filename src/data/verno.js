@@ -1,33 +1,63 @@
 export const VERNO_REPO_URL = 'https://github.com/verlinof/verno-download-manager'
 export const VERNO_RELEASES_URL = `${VERNO_REPO_URL}/releases`
-export const VERNO_LATEST_RELEASE_URL = `${VERNO_REPO_URL}/releases/tag/v1.2.0`
+export const VERNO_LATEST_RELEASE_URL = `${VERNO_REPO_URL}/releases/tag/v1.3.0`
 export const VERNO_AUTHOR_URL = 'https://github.com/verlinof'
 
 export const VERNO_DOWNLOADS = {
-  version: 'v1.2.0',
-  publishedAt: 'December 21, 2026',
+  version: 'v1.3.0',
+  publishedAt: 'December 22, 2026',
   installer: {
     label: 'Windows Installer',
     filename: 'VernoDownloadManagerSetup.exe',
-    url: `${VERNO_REPO_URL}/releases/download/v1.2.0/VernoDownloadManagerSetup.exe`,
+    url: `${VERNO_REPO_URL}/releases/download/v1.3.0/VernoDownloadManagerSetup.exe`,
+    size: '10.57 MB',
+    sha256: '445cc567d8ed85fd825697cd93324a65f1efcccd746ffffa4c4ed9be65174839',
     notes: 'Installs desktop app, Start Menu & Desktop shortcuts, optional startup entry, and extension/ folder.',
   },
   portable: {
     label: 'Portable Archive',
-    filename: 'verno-download-manager-v1.2.0-windows-amd64.zip',
-    url: `${VERNO_REPO_URL}/releases/download/v1.2.0/verno-download-manager-v1.2.0-windows-amd64.zip`,
+    filename: 'verno-download-manager-v1.3.0-windows-amd64.zip',
+    url: `${VERNO_REPO_URL}/releases/download/v1.3.0/verno-download-manager-v1.3.0-windows-amd64.zip`,
     size: '9.96 MB',
-    sha256: '92d55a05a931cfc4c4c3ca2a1f953e7ef700da89db4fa0576ad21f9011dd75a6',
+    sha256: '8b0e94780e707b45e490d18150aeaf4212dc1ea3f05eacd46d0c01b3878094d4',
     notes: 'Contains standalone verno-download-manager.exe, extension/, and README.md.',
+  },
+  macDmg: {
+    label: 'macOS Disk Image',
+    filename: 'verno-download-manager-v1.3.0-macos-universal.dmg',
+    url: `${VERNO_REPO_URL}/releases/download/v1.3.0/verno-download-manager-v1.3.0-macos-universal.dmg`,
+    size: '18.04 MB',
+    sha256: 'da11e9b4eaea718494d97fcb8218efaf4d9ca32b5223ab836db6b3ee80163b4b',
+    notes: 'Universal build for both Apple Silicon (M1–M4) and Intel Macs. Drag Verno into Applications.',
+  },
+  macZip: {
+    label: 'macOS Archive',
+    filename: 'verno-download-manager-v1.3.0-macos-universal.zip',
+    url: `${VERNO_REPO_URL}/releases/download/v1.3.0/verno-download-manager-v1.3.0-macos-universal.zip`,
+    size: '17.02 MB',
+    sha256: '27da2229122d8fe8a20386d36fae9a8ab28bc7e72453509e7df4e1ec2aeacf58',
+    notes: 'Universal macOS .zip bundle ready to extract and run alongside the browser extension.',
   },
 }
 
 export const RELEASES = [
   {
+    version: 'v1.3.0',
+    date: 'Dec 22, 2026',
+    title: 'Bright Tropical Ocean Light Mode & macOS Universal',
+    latest: true,
+    highlights: [
+      'Bright Tropical Ocean light mode as the new default across the toolbar, sidebar, transfer table, footer, and dialogs.',
+      'Quick sun/moon Light / Dark mode toggle in the toolbar, persisted automatically via localStorage.',
+      'Smooth light startup background (#ffffff) to avoid any dark flash on launch.',
+      'Universal macOS builds (.dmg and .zip) published alongside Windows installer and portable archive.',
+    ],
+  },
+  {
     version: 'v1.2.0',
     date: 'Dec 21, 2026',
     title: 'Native Completion Toasts & Cross-Platform Prep',
-    latest: true,
+    latest: false,
     highlights: [
       'Native Windows toast notifications (and macOS notifications via osascript) when a download completes, even while minimized to the system tray.',
       'Clickable toast actions: click the body to highlight the file in the folder, or trigger Open file and Open folder directly.',
