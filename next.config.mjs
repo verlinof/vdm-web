@@ -1,14 +1,19 @@
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  outputFileTracingRoot: __dirname,
+  /* config options here */
+  cacheComponents: true,
+  partialPrefetching: true,
   images: {
     unoptimized: true,
   },
-}
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+};
 
-export default nextConfig
+export default nextConfig;

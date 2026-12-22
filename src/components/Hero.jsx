@@ -1,9 +1,10 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { ArrowUpRight, Download, Github } from 'lucide-react'
+import { ArrowUpRight, Download } from 'lucide-react'
 import { VERNO_DOWNLOADS, VERNO_REPO_URL } from '@/data/verno'
 import BrightWaves from './BrightWaves'
+import GitHubIcon from './GitHubIcon'
 
 export default function Hero() {
   const imageRef = useRef(null)
@@ -72,7 +73,7 @@ export default function Hero() {
                 rel="noreferrer"
                 className="ghost-btn h-11 px-5 text-sm font-semibold"
               >
-                <Github className="h-4 w-4" />
+                <GitHubIcon className="h-4 w-4" />
                 <span>View on GitHub</span>
               </a>
             </div>

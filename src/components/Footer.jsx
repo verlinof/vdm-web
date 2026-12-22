@@ -1,6 +1,6 @@
-import { Github } from 'lucide-react'
 import { VERNO_AUTHOR_URL, VERNO_RELEASES_URL, VERNO_REPO_URL } from '@/data/verno'
 import BrightWaves from './BrightWaves'
+import GitHubIcon from './GitHubIcon'
 
 export default function Footer() {
   return (
@@ -55,7 +55,7 @@ export default function Footer() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-[#0D9488]"
               >
-                <Github className="h-4 w-4" />
+                <GitHubIcon className="h-4 w-4" />
                 <span>GitHub repo</span>
               </a>
             </li>
