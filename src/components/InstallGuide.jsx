@@ -57,7 +57,6 @@ const WINDOWS_STEPS = [
     body: 'Grab VernoDownloadManagerSetup.exe (recommended) or the portable .zip archive from v1.3.0. Windows 10 and 11 already include Microsoft Edge WebView2 Runtime.',
     cta: { label: 'Download Setup (.exe)', href: VERNO_DOWNLOADS.installer.url },
     previewType: 'download-win',
-    caption: 'Optional: drop your screenshot at public/screenshots/win-installer.png',
   },
   {
     id: 'win-2',
@@ -65,7 +64,6 @@ const WINDOWS_STEPS = [
     title: 'Run the installer & open Verno',
     body: 'Follow the setup wizard to install the desktop app, Start Menu/Desktop shortcuts, optional Windows startup toggle, and the bundled extension/ folder. If Windows SmartScreen warns about an unrecognized app, click More info → Run anyway.',
     previewType: 'app-main',
-    caption: 'Optional: drop your screenshot at public/screenshots/app-light-mode.png',
   },
   {
     id: 'win-3',
@@ -74,7 +72,6 @@ const WINDOWS_STEPS = [
     body: 'Open chrome://extensions, edge://extensions, or brave://extensions. Turn on Developer mode (top-right), click Load unpacked, and select the extension/ folder inside your Verno install directory.',
     code: 'chrome://extensions',
     previewType: 'extension-load',
-    caption: 'Optional: drop your screenshot at public/screenshots/ext-load.png',
   },
   {
     id: 'win-4',
@@ -82,7 +79,6 @@ const WINDOWS_STEPS = [
     title: 'Confirm Connected & start downloading',
     body: 'Click the Verno icon in your browser toolbar and check that status shows Connected. Closing the window (X) minimizes Verno to the System Tray so links keep arriving—right-click the tray icon and choose Quit to exit fully.',
     previewType: 'extension-popup',
-    caption: 'Optional: drop your screenshot at public/screenshots/ext-connected.png',
   },
 ]
 
@@ -94,7 +90,6 @@ const MAC_STEPS = [
     body: 'Grab verno-download-manager-v1.3.0-macos-universal.dmg (works on both Apple Silicon M1–M4 and Intel Macs), or pick the .zip archive.',
     cta: { label: 'Download macOS (.dmg)', href: VERNO_DOWNLOADS.macDmg.url },
     previewType: 'download-mac',
-    caption: 'Optional: drop your screenshot at public/screenshots/mac-dmg.png',
   },
   {
     id: 'mac-2',
@@ -102,7 +97,6 @@ const MAC_STEPS = [
     title: 'Move to Applications',
     body: 'Open the downloaded .dmg file and drag Verno Download Manager into your Applications folder.',
     previewType: 'mac-apps',
-    caption: 'Optional: drop your screenshot at public/screenshots/mac-drag.png',
   },
   {
     id: 'mac-3',
@@ -285,9 +279,11 @@ function StepPreview({ step }) {
         </div>
       </div>
 
-      <p className="mt-4 text-center text-[12px] text-[#5B7A88]">
-        {step.caption}
-      </p>
+      {step.caption && (
+        <p className="mt-4 text-center text-[12px] text-[#5B7A88]">
+          {step.caption}
+        </p>
+      )}
     </div>
   )
 }
