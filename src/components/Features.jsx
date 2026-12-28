@@ -19,8 +19,8 @@ const FEATURE_ROWS = [
     id: '002',
     title: 'Native OS completion notifications',
     summary:
-      'Added in v1.2.0: native Windows toasts (and macOS notifications via osascript) fire even when Verno is minimized to the system tray. Click the toast to reveal the file or use Open file / Open folder directly.',
-    meta: 'Windows Toast · macOS osascript',
+      'Added in v1.2.0: native Windows toasts fire even when Verno is minimized to the system tray. Click the toast to reveal the file or use Open file / Open folder directly.',
+    meta: 'Windows Toast',
     tags: ['v1.2.0', 'Open file', 'Open folder'],
   },
   {

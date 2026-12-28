@@ -22,46 +22,29 @@ export const VERNO_DOWNLOADS = {
     sha256: '8b0e94780e707b45e490d18150aeaf4212dc1ea3f05eacd46d0c01b3878094d4',
     notes: 'Contains standalone verno-download-manager.exe, extension/, and README.md.',
   },
-  macDmg: {
-    label: 'macOS Disk Image',
-    filename: 'verno-download-manager-v1.3.0-macos-universal.dmg',
-    url: `${VERNO_REPO_URL}/releases/download/v1.3.0/verno-download-manager-v1.3.0-macos-universal.dmg`,
-    size: '18.04 MB',
-    sha256: 'da11e9b4eaea718494d97fcb8218efaf4d9ca32b5223ab836db6b3ee80163b4b',
-    notes: 'Universal build for both Apple Silicon (M1–M4) and Intel Macs. Drag Verno into Applications.',
-  },
-  macZip: {
-    label: 'macOS Archive',
-    filename: 'verno-download-manager-v1.3.0-macos-universal.zip',
-    url: `${VERNO_REPO_URL}/releases/download/v1.3.0/verno-download-manager-v1.3.0-macos-universal.zip`,
-    size: '17.02 MB',
-    sha256: '27da2229122d8fe8a20386d36fae9a8ab28bc7e72453509e7df4e1ec2aeacf58',
-    notes: 'Universal macOS .zip bundle ready to extract and run alongside the browser extension.',
-  },
 }
 
 export const RELEASES = [
   {
     version: 'v1.3.0',
     date: 'Dec 22, 2026',
-    title: 'Bright Tropical Ocean Light Mode & macOS Universal',
+    title: 'Bright Tropical Ocean Light Mode',
     latest: true,
     highlights: [
       'Bright Tropical Ocean light mode as the new default across the toolbar, sidebar, transfer table, footer, and dialogs.',
       'Quick sun/moon Light / Dark mode toggle in the toolbar, persisted automatically via localStorage.',
       'Smooth light startup background (#ffffff) to avoid any dark flash on launch.',
-      'Universal macOS builds (.dmg and .zip) published alongside Windows installer and portable archive.',
     ],
   },
   {
     version: 'v1.2.0',
     date: 'Dec 21, 2026',
-    title: 'Native Completion Toasts & Cross-Platform Prep',
+    title: 'Native Completion Toasts & Stability Improvements',
     latest: false,
     highlights: [
-      'Native Windows toast notifications (and macOS notifications via osascript) when a download completes, even while minimized to the system tray.',
+      'Native Windows toast notifications when a download completes, even while minimized to the system tray.',
       'Clickable toast actions: click the body to highlight the file in the folder, or trigger Open file and Open folder directly.',
-      'Improved file manager integration, startup helpers, and GitHub Actions workflow for macOS universal (.zip and .dmg) builds.',
+      'Improved file manager integration and Windows startup helpers.',
     ],
   },
   {

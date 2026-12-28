@@ -36,7 +36,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto max-w-[1360px] px-6 pt-12 pb-6 sm:px-10 sm:pt-16">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className="hero-enter hero-enter-delay-1 max-w-xs text-[14px] leading-relaxed text-[#526A76] lg:col-span-3">
-            A lightweight download manager for Windows &amp; macOS built with Go &amp; Wails v2 —
+            A lightweight download manager for Windows built with Go &amp; Wails v2 —
             fast parallel chunks, quiet tray workflow, zero bloat.
           </div>
 
@@ -68,11 +68,11 @@ export default function Hero() {
                 <span>Windows (.exe)</span>
               </a>
               <a
-                href={VERNO_DOWNLOADS.macDmg.url}
+                href={VERNO_DOWNLOADS.portable.url}
                 className="aqua-btn h-11 px-5 text-sm font-semibold"
               >
                 <Download className="h-4 w-4" />
-                <span>macOS (.dmg)</span>
+                <span>Portable (.zip)</span>
               </a>
               <a
                 href={VERNO_REPO_URL}
@@ -124,16 +124,16 @@ export default function Hero() {
                   Verno {VERNO_DOWNLOADS.version}
                 </div>
                 <div className="text-[12px] text-[#526A76]">
-                  Windows &amp; macOS Universal
+                  Windows 10 &amp; 11 (x64)
                 </div>
               </div>
             </div>
             <div className="mt-3.5 flex items-center justify-between border-t border-[#E8F0F3] pt-3">
               <a
-                href={VERNO_DOWNLOADS.macDmg.url}
+                href={VERNO_DOWNLOADS.portable.url}
                 className="font-mono text-[11px] font-medium text-[#0284C7] hover:text-[#0B2D3E]"
               >
-                macOS .dmg
+                Portable .zip
               </a>
               <a
                 href={VERNO_DOWNLOADS.installer.url}

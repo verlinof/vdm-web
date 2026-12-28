@@ -45,10 +45,8 @@ function CopyButton({ value, label = 'Copy' }) {
 }
 
 export default function SetupAndReleases() {
-  const [platform, setPlatform] = useState('windows')
-
-  const primaryAsset = platform === 'windows' ? VERNO_DOWNLOADS.installer : VERNO_DOWNLOADS.macDmg
-  const secondaryAsset = platform === 'windows' ? VERNO_DOWNLOADS.portable : VERNO_DOWNLOADS.macZip
+  const primaryAsset = VERNO_DOWNLOADS.installer
+  const secondaryAsset = VERNO_DOWNLOADS.portable
 
   return (
     <>
@@ -117,41 +115,8 @@ export default function SetupAndReleases() {
               </h2>
               <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-[#456777]">
                 Latest release {VERNO_DOWNLOADS.version} ({VERNO_DOWNLOADS.publishedAt}).
-                Available for Windows and macOS Universal (Apple Silicon &amp; Intel).
+                Available for Windows 10 and 11 (x64).
               </p>
-
-              <div
-                role="tablist"
-                aria-label="Download platform"
-                className="mt-6 inline-flex rounded-[10px] border border-[#C3E1EB] bg-white/85 p-1 backdrop-blur-sm"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={platform === 'windows'}
-                  onClick={() => setPlatform('windows')}
-                  className={`pressable rounded-[7px] px-4 py-1.5 text-[13px] font-semibold ${
-                    platform === 'windows'
-                      ? 'bg-[#0284C7] text-white shadow-[0_4px_12px_-4px_rgba(2,132,199,0.6)]'
-                      : 'text-[#456777] hover:text-[#0B2D3E]'
-                  }`}
-                >
-                  Windows
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={platform === 'macos'}
-                  onClick={() => setPlatform('macos')}
-                  className={`pressable rounded-[7px] px-4 py-1.5 text-[13px] font-semibold ${
-                    platform === 'macos'
-                      ? 'bg-[#0D9488] text-white shadow-[0_4px_12px_-4px_rgba(13,148,136,0.6)]'
-                      : 'text-[#456777] hover:text-[#0B2D3E]'
-                  }`}
-                >
-                  macOS
-                </button>
-              </div>
 
               <div>
                 <a
@@ -193,7 +158,7 @@ export default function SetupAndReleases() {
                   className="ink-btn mt-6 h-11 w-full text-[13px] font-semibold"
                 >
                   <Download className="h-4 w-4" />
-                  <span>{platform === 'windows' ? 'Download Setup (.exe)' : 'Download DMG (.dmg)'}</span>
+                  <span>Download Setup (.exe)</span>
                 </a>
               </div>
 
@@ -223,7 +188,7 @@ export default function SetupAndReleases() {
                   className="aqua-btn mt-6 h-11 w-full text-[13px] font-semibold"
                 >
                   <Download className="h-4 w-4" />
-                  <span>{platform === 'windows' ? 'Download Portable (.zip)' : 'Download macOS (.zip)'}</span>
+                  <span>Download Portable (.zip)</span>
                 </a>
               </div>
             </Reveal>

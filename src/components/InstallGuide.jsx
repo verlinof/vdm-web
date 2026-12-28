@@ -5,10 +5,8 @@ import {
   Check,
   Copy,
   Download,
-  FolderOpen,
   Globe,
   Monitor,
-  ShieldAlert,
   Terminal,
 } from 'lucide-react'
 import { SETUP_COMMANDS, VERNO_DOWNLOADS } from '@/data/verno'
@@ -82,42 +80,6 @@ const WINDOWS_STEPS = [
   },
 ]
 
-const MAC_STEPS = [
-  {
-    id: 'mac-1',
-    number: '01',
-    title: 'Download the macOS Universal DMG',
-    body: 'Grab verno-download-manager-v1.3.0-macos-universal.dmg (works on both Apple Silicon M1–M4 and Intel Macs), or pick the .zip archive.',
-    cta: { label: 'Download macOS (.dmg)', href: VERNO_DOWNLOADS.macDmg.url },
-    previewType: 'download-mac',
-  },
-  {
-    id: 'mac-2',
-    number: '02',
-    title: 'Move to Applications',
-    body: 'Open the downloaded .dmg file and drag Verno Download Manager into your Applications folder.',
-    previewType: 'mac-apps',
-  },
-  {
-    id: 'mac-3',
-    number: '03',
-    title: 'Allow opening if macOS asks',
-    body: 'Because the app is not notarized with an Apple Developer ID yet, macOS Gatekeeper may block the first launch. Right-click the app → Open, or clear the quarantine attribute in Terminal:',
-    code: 'xattr -cr "/Applications/Verno Download Manager.app"',
-    previewType: 'mac-gatekeeper',
-    caption: 'Standard step for open-source macOS builds',
-  },
-  {
-    id: 'mac-4',
-    number: '04',
-    title: 'Connect Chrome, Edge, or Brave',
-    body: 'Download or extract the extension/ folder from the repository or archive, open your browser’s extensions page, enable Developer mode, and click Load unpacked. Confirm the popup says Connected.',
-    code: 'chrome://extensions',
-    previewType: 'extension-popup',
-    caption: 'Works with Chrome, Edge & Brave on macOS',
-  },
-]
-
 function StepPreview({ step }) {
   return (
     <div className="flex h-full flex-col justify-between rounded-[22px] border border-[#CAE7EE] bg-gradient-to-br from-[#EFF9FC] via-white to-[#FDF6E7] p-5 shadow-[0_18px_40px_-24px_rgba(2,132,199,0.25)] sm:p-6">
@@ -157,26 +119,6 @@ function StepPreview({ step }) {
             </div>
           )}
 
-          {step.previewType === 'download-mac' && (
-            <div className="w-full max-w-xs space-y-3">
-              <img
-                src="/verno-icon.png"
-                alt="Verno icon"
-                className="animate-sway mx-auto h-14 w-14 rounded-2xl shadow-[0_8px_20px_rgba(2,132,199,0.25)]"
-              />
-              <div className="rounded-xl border border-[#DCE8EC] bg-[#F4FAFC] p-3.5 text-left">
-                <div className="text-[11px] font-medium text-[#647D89]">Universal DMG</div>
-                <div className="mt-0.5 truncate font-mono text-[12px] font-medium text-[#0B2D3E]">
-                  verno-...-macos-universal.dmg
-                </div>
-                <div className="mt-2 flex items-center justify-between text-[11px] text-[#0284C7]">
-                  <span>Apple Silicon &amp; Intel</span>
-                  <span>{VERNO_DOWNLOADS.macDmg.size}</span>
-                </div>
-              </div>
-            </div>
-          )}
-
           {step.previewType === 'app-main' && (
             <div className="w-full max-w-sm space-y-2.5 text-left">
               <div className="flex items-center justify-between rounded-xl border border-[#DCE8EC] bg-[#F0F9FC] px-3.5 py-2.5">
@@ -202,40 +144,6 @@ function StepPreview({ step }) {
                   </div>
                 </div>
               ))}
-            </div>
-          )}
-
-          {step.previewType === 'mac-apps' && (
-            <div className="flex items-center justify-center gap-6">
-              <div className="animate-bob flex flex-col items-center gap-2">
-                <img
-                  src="/verno-icon.png"
-                  alt="Verno"
-                  className="h-14 w-14 rounded-2xl shadow-[0_10px_24px_rgba(13,148,136,0.28)]"
-                />
-                <span className="text-[11px] font-semibold text-[#0B2D3E]">Verno.app</span>
-              </div>
-              <span className="font-mono text-lg text-[#0284C7]">→</span>
-              <div className="flex flex-col items-center gap-2">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#CFE4EC] bg-[#EEF8FC] text-[#0284C7]">
-                  <FolderOpen className="h-7 w-7" />
-                </div>
-                <span className="text-[11px] font-semibold text-[#0B2D3E]">Applications</span>
-              </div>
-            </div>
-          )}
-
-          {step.previewType === 'mac-gatekeeper' && (
-            <div className="w-full max-w-xs space-y-3 text-left">
-              <div className="flex items-start gap-3 rounded-xl border border-[#F2D59D] bg-[#FDF6E7] p-3.5">
-                <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#B45309]" />
-                <div className="text-[12px] leading-relaxed text-[#5F4B25]">
-                  Run the command on the left if macOS says the app cannot be opened from an unidentified developer.
-                </div>
-              </div>
-              <div className="rounded-xl border border-[#DCE8EC] bg-[#F4FAFC] p-3 font-mono text-[11px] text-[#0B2D3E]">
-                $ xattr -cr &quot;/Applications/Verno Download Manager.app&quot;
-              </div>
             </div>
           )}
 
@@ -292,7 +200,7 @@ export default function InstallGuide() {
   const [tab, setTab] = useState('windows')
   const [activeIndex, setActiveIndex] = useState(0)
 
-  const steps = tab === 'windows' ? WINDOWS_STEPS : MAC_STEPS
+  const steps = WINDOWS_STEPS
   const activeStep = steps[activeIndex] || steps[0]
 
   const switchTab = (nextTab) => {
@@ -318,7 +226,7 @@ export default function InstallGuide() {
               </span>
             </h2>
             <p className="mt-3 max-w-lg text-[15px] text-[#526A76]">
-              Pick your platform below and click each step to preview the setup flow.
+              Follow the Windows setup steps below, or build from source.
             </p>
           </div>
 
@@ -340,20 +248,6 @@ export default function InstallGuide() {
             >
               <Monitor className="h-3.5 w-3.5" />
               <span>Windows</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === 'macos'}
-              onClick={() => switchTab('macos')}
-              className={`pressable inline-flex items-center gap-1.5 rounded-[7px] px-3.5 py-1.5 text-[13px] font-semibold ${
-                tab === 'macos'
-                  ? 'bg-[#0D9488] text-white shadow-[0_4px_12px_-4px_rgba(13,148,136,0.55)]'
-                  : 'text-[#526A76] hover:text-[#0B2D3E]'
-              }`}
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span>macOS</span>
             </button>
             <button
               type="button"
