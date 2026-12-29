@@ -114,8 +114,8 @@ export default function SetupAndReleases() {
                 </span>
               </h2>
               <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-[#456777]">
-                Latest release {VERNO_DOWNLOADS.version} ({VERNO_DOWNLOADS.publishedAt}).
-                Available for Windows 10 and 11 (x64).
+                Verno Download Manager (VDM) {VERNO_DOWNLOADS.version} ({VERNO_DOWNLOADS.publishedAt}).
+                Free &amp; open source for Windows 10 and 11 (x64).
               </p>
 
               <div>

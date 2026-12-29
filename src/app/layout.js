@@ -39,14 +39,18 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   metadataBase: new URL(VERNO_SITE_URL),
   title: {
-    default: 'Verno Download Manager — Fast, Quiet, Native Windows Download Manager',
-    template: '%s | Verno Download Manager',
+    default: 'Verno Download Manager (VDM) — Fast Windows Download Manager',
+    template: '%s | Verno Download Manager (VDM)',
   },
   description:
-    'A lightweight Windows download manager built with Go and Wails v2, featuring up to 16 parallel connections, atomic pause/resume persistence, and Chrome, Edge, and Brave integration.',
+    'Download Verno Download Manager (VDM) — a free, open-source Windows 10 & 11 download manager built with Go and Wails v2. Up to 16 parallel chunks, atomic pause/resume, and Chrome, Edge & Brave integration.',
   keywords: [
-    'Verno Download Manager',
     'Verno',
+    'VDM',
+    'Verno Download Manager',
+    'Verno VDM',
+    'VDM download manager',
+    'Verno Windows',
     'Windows download manager',
     'free download manager',
     'IDM alternative',
@@ -72,25 +76,25 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: 'Verno Download Manager — Fast, Quiet, Native',
+    title: 'Verno Download Manager (VDM) — Fast, Quiet, Native',
     description:
-      'Lightweight Windows download manager with up to 16 parallel chunks, atomic pause/resume persistence, and Chrome, Edge, and Brave integration.',
+      'Verno (VDM) is a free, lightweight Windows download manager with up to 16 parallel chunks, atomic pause/resume, and Chrome, Edge & Brave integration.',
     url: VERNO_SITE_URL,
-    siteName: 'Verno Download Manager',
+    siteName: 'Verno Download Manager (VDM)',
     locale: 'en_US',
     type: 'website',
     images: [
       {
         url: '/hero-ocean.png',
-        alt: 'Verno Download Manager',
+        alt: 'Verno Download Manager (VDM)',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Verno Download Manager — Fast, Quiet, Native',
+    title: 'Verno Download Manager (VDM) — Fast, Quiet, Native',
     description:
-      'Lightweight Windows download manager with up to 16 parallel chunks, atomic pause/resume, and Chrome, Edge, and Brave support.',
+      'Verno (VDM) — free Windows download manager with 16 parallel chunks, atomic pause/resume, and Chrome, Edge & Brave support.',
     images: ['/hero-ocean.png'],
   },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION

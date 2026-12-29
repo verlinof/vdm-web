@@ -19,6 +19,9 @@ export default function Footer() {
             <span className="text-[17px] font-bold tracking-[-0.02em] text-[#0B1D26]">
               Verno Download Manager
             </span>
+            <span className="rounded-md border border-[#CFE4EC] bg-[#EEF8FC] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#0284C7]">
+              VDM
+            </span>
           </div>
           <p className="mt-3.5 max-w-sm text-[17px] leading-[1.35] font-medium tracking-[-0.015em] text-[#4E646F]">
             <span className="text-[#0B1D26]">Calm on the </span>
