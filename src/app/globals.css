@@ -193,7 +193,7 @@ body {
   animation: statusPulse 2.4s var(--ease-out) infinite;
 }
 
-/* Gentle continuous horizontal drift for sunlit foam wave bands */
+/* Gentle continuous horizontal drift for seamless sunlit foam wave bands */
 @keyframes waveSlide {
   0% {
     transform: translate3d(0, 0, 0);
@@ -204,11 +204,56 @@ body {
 }
 
 .wave-slide-fast {
-  animation: waveSlide 18s linear infinite;
+  animation: waveSlide 14s linear infinite;
+  will-change: transform;
+}
+
+.wave-slide-mid {
+  animation: waveSlide 20s linear infinite reverse;
+  will-change: transform;
 }
 
 .wave-slide-slow {
-  animation: waveSlide 30s linear infinite reverse;
+  animation: waveSlide 28s linear infinite;
+  will-change: transform;
+}
+
+/* Subtle living tide swell for the hero ocean backdrop (GPU transform only) */
+@keyframes oceanTide {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-1.2%, -1.4%, 0) scale(1.03);
+  }
+}
+
+.ocean-tide {
+  animation: oceanTide 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Drifting sunlit surface shimmer over the hero sea */
+@keyframes oceanShimmer {
+  0%,
+  100% {
+    transform: translate3d(-6%, 2%, 0);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(6%, -3%, 0);
+    opacity: 0.42;
+  }
+}
+
+.ocean-shimmer {
+  background:
+    radial-gradient(ellipse 46% 24% at 32% 64%, rgba(255, 255, 255, 0.55) 0%, transparent 72%),
+    radial-gradient(ellipse 38% 18% at 72% 74%, rgba(186, 230, 253, 0.5) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 16% at 50% 84%, rgba(204, 251, 241, 0.42) 0%, transparent 74%);
+  animation: oceanShimmer 11s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 /* Warm coastal sand surface with subtle organic grain texture */
@@ -318,7 +363,10 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .status-dot-ring,
   .wave-slide-fast,
+  .wave-slide-mid,
   .wave-slide-slow,
+  .ocean-tide,
+  .ocean-shimmer,
   .animate-bob,
   .animate-bob-delayed,
   .animate-sway,

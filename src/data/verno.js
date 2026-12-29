@@ -1,3 +1,8 @@
+export const VERNO_SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'https://vdm-web.vercel.app')
 export const VERNO_REPO_URL = 'https://github.com/verlinof/verno-download-manager'
 export const VERNO_RELEASES_URL = `${VERNO_REPO_URL}/releases`
 export const VERNO_LATEST_RELEASE_URL = `${VERNO_REPO_URL}/releases/tag/v1.3.0`

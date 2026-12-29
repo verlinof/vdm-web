@@ -1,10 +1,14 @@
 import { VERNO_AUTHOR_URL, VERNO_RELEASES_URL, VERNO_REPO_URL } from '@/data/verno'
 import GitHubIcon from './GitHubIcon'
+import SkyMist from './SkyMist'
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-white pt-14">
-      <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 gap-10 px-6 pb-8 sm:grid-cols-2 sm:px-10 lg:grid-cols-4">
+    <footer className="relative isolate w-full overflow-hidden bg-white pt-14">
+      {/* Interactive grainy sunset/coastal mist bleeding up behind footer links */}
+      <SkyMist variant="sunset" />
+
+      <div className="relative z-20 mx-auto grid max-w-[1360px] grid-cols-1 gap-10 px-6 pb-10 sm:grid-cols-2 sm:px-10 sm:pb-12 lg:grid-cols-4">
         <div className="sm:col-span-2">
           <div className="flex items-center gap-2.5">
             <img
@@ -16,11 +20,18 @@ export default function Footer() {
               Verno Download Manager
             </span>
           </div>
-          <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-[#526A76]">
-            A lightweight Go + Wails v2 download manager with multi-connection chunks,
-            atomic resume state, and private browser integration.
+          <p className="mt-3.5 max-w-sm text-[17px] leading-[1.35] font-medium tracking-[-0.015em] text-[#4E646F]">
+            <span className="text-[#0B1D26]">Calm on the </span>
+            <span
+              className="text-[22px] font-normal italic text-[#0D9488]"
+              style={{ fontFamily: 'var(--font-instrument-serif), Georgia, serif' }}
+            >
+              surface.
+            </span>{' '}
+            <span className="font-semibold text-[#0284C7]">Fast</span>{' '}
+            <span>underneath.</span>
           </p>
-          <p className="mt-4 text-[12px] text-[#6B8490]">
+          <p className="mt-4 text-[12px] text-[#607783]">
             Built by{' '}
             <a
               href={VERNO_AUTHOR_URL}
@@ -35,7 +46,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <div className="text-[12px] font-semibold text-[#647D89]">Explore</div>
+          <div className="text-[12px] font-semibold text-[#5C737F]">Explore</div>
           <ul className="mt-3 space-y-2 text-[14px] font-medium text-[#0B1D26]">
             <li><a href="#engine" className="hover:text-[#0D9488]">Engine</a></li>
             <li><a href="#features" className="hover:text-[#0D9488]">Features</a></li>
@@ -45,7 +56,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <div className="text-[12px] font-semibold text-[#647D89]">Links</div>
+          <div className="text-[12px] font-semibold text-[#5C737F]">Links</div>
           <ul className="mt-3 space-y-2 text-[14px] font-medium text-[#0B1D26]">
             <li>
               <a
@@ -72,16 +83,12 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Sunlit Coral-Island tropical beach cove anchoring the footer (echoing devrangga.dev's illustrated footer) */}
-      <div className="relative h-[240px] w-full overflow-hidden sm:h-[320px] lg:h-[380px]">
+      {/* Compact transparent PNG cove right beneath footer text with soft top dissolve */}
+      <div className="pointer-events-none relative z-10 -mt-2 h-[260px] w-full overflow-hidden sm:-mt-4 sm:h-[330px] lg:-mt-6 lg:h-[390px]">
         <img
-          src="/footer-cove.jpg"
+          src="/footer-cove.png"
           alt="Sunny turquoise tropical cove with soft white foam waves and palm trees"
-          className="h-full w-full object-cover object-bottom"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white via-white/75 to-transparent"
+          className="h-full w-full object-cover object-bottom [mask-image:linear-gradient(to_bottom,transparent_0%,#000_26%)]"
         />
       </div>
     </footer>
