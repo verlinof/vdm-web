@@ -108,7 +108,7 @@ export default function Hero() {
       </div>
 
       {/* Full-width transparent PNG ocean & clouds cutout floating directly over the interactive gas mist */}
-      <div className="relative z-10 -mt-12 w-full overflow-x-clip sm:-mt-28 lg:-mt-44 xl:-mt-52">
+      <div className="relative z-10 -mt-20 w-full overflow-x-clip sm:-mt-36 lg:-mt-56 xl:-mt-64">
         <div className="ocean-tide w-full">
           <img
             ref={imageRef}
