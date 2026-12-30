@@ -12,9 +12,10 @@ const NAV_LINKS = [
   { href: '#releases', label: 'Downloads' },
 ]
 
-export default function Navbar() {
+export default function Navbar({ release = VERNO_DOWNLOADS }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const latestUrl = release.releaseUrl || VERNO_RELEASES_URL
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -60,7 +61,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-4 md:flex">
           <a
-            href={VERNO_RELEASES_URL}
+            href={latestUrl}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 text-[13px] font-medium text-[#3D5663] transition-colors hover:text-[#0B1D26]"
@@ -69,11 +70,11 @@ export default function Navbar() {
               <span className="status-dot-ring absolute inline-flex h-full w-full rounded-full bg-[#FF6B4A]" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF6B4A]" />
             </span>
-            <span>{VERNO_DOWNLOADS.version} live</span>
+            <span>{release.version} live</span>
           </a>
 
           <a
-            href={VERNO_DOWNLOADS.installer.url}
+            href={release.installer.url}
             className="ink-btn h-[38px] px-4 text-[13px] font-semibold"
           >
             <span>Download</span>
@@ -106,11 +107,11 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href={VERNO_DOWNLOADS.installer.url}
+              href={release.installer.url}
               onClick={() => setMenuOpen(false)}
               className="ink-btn mt-2 h-11 w-full text-sm font-semibold"
             >
-              <span>Download {VERNO_DOWNLOADS.version}</span>
+              <span>Download {release.version}</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </nav>

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { CheckCircle2, Clock, Download, Globe, MousePointerClick } from 'lucide-react'
+import { VERNO_DOWNLOADS } from '@/data/verno'
 import { SectionRule } from './SectionRule'
 import Reveal from './Reveal'
 
@@ -28,7 +29,7 @@ const OUTCOMES = {
 
 const BROWSERS = ['Chrome', 'Edge', 'Brave']
 
-export default function InterceptFlow() {
+export default function InterceptFlow({ release = VERNO_DOWNLOADS }) {
   const [choice, setChoice] = useState('start')
   const active = OUTCOMES[choice]
 
@@ -159,7 +160,7 @@ export default function InterceptFlow() {
                     <div className="rounded-xl border border-[#E6EEF1] bg-[#F6FAFC] p-3.5">
                       <div className="text-[11px] font-medium text-[#647D89]">File name</div>
                       <div className="mt-1 break-all font-mono text-[13px] text-[#0B2D3E]">
-                        verno-download-manager-v1.3.0-windows-amd64.zip
+                        {release.portable.filename}
                       </div>
                     </div>
 

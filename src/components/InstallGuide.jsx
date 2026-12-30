@@ -47,40 +47,42 @@ function CopyChip({ value, label = 'Copy' }) {
   )
 }
 
-const WINDOWS_STEPS = [
-  {
-    id: 'win-1',
-    number: '01',
-    title: 'Download the Windows installer',
-    body: 'Grab VernoDownloadManagerSetup.exe (recommended) or the portable .zip archive from v1.3.0. Windows 10 and 11 already include Microsoft Edge WebView2 Runtime.',
-    cta: { label: 'Download Setup (.exe)', href: VERNO_DOWNLOADS.installer.url },
-    previewType: 'download-win',
-  },
-  {
-    id: 'win-2',
-    number: '02',
-    title: 'Run the installer & open Verno',
-    body: 'Follow the setup wizard to install the desktop app, Start Menu/Desktop shortcuts, optional Windows startup toggle, and the bundled extension/ folder. If Windows SmartScreen warns about an unrecognized app, click More info → Run anyway.',
-    previewType: 'app-main',
-  },
-  {
-    id: 'win-3',
-    number: '03',
-    title: 'Load the browser extension',
-    body: 'Open chrome://extensions, edge://extensions, or brave://extensions. Turn on Developer mode (top-right), click Load unpacked, and select the extension/ folder inside your Verno install directory.',
-    code: 'chrome://extensions',
-    previewType: 'extension-load',
-  },
-  {
-    id: 'win-4',
-    number: '04',
-    title: 'Confirm Connected & start downloading',
-    body: 'Click the Verno icon in your browser toolbar and check that status shows Connected. Closing the window (X) minimizes Verno to the System Tray so links keep arriving—right-click the tray icon and choose Quit to exit fully.',
-    previewType: 'extension-popup',
-  },
-]
+function buildWindowsSteps(release) {
+  return [
+    {
+      id: 'win-1',
+      number: '01',
+      title: 'Download the Windows installer',
+      body: `Grab ${release.installer.filename} (recommended) or the portable .zip archive from ${release.version}. Windows 10 and 11 already include Microsoft Edge WebView2 Runtime.`,
+      cta: { label: 'Download Setup (.exe)', href: release.installer.url },
+      previewType: 'download-win',
+    },
+    {
+      id: 'win-2',
+      number: '02',
+      title: 'Run the installer & open Verno',
+      body: 'Follow the setup wizard to install the desktop app, Start Menu/Desktop shortcuts, optional Windows startup toggle, and the bundled extension/ folder. If Windows SmartScreen warns about an unrecognized app, click More info → Run anyway.',
+      previewType: 'app-main',
+    },
+    {
+      id: 'win-3',
+      number: '03',
+      title: 'Load the browser extension',
+      body: 'Open chrome://extensions, edge://extensions, or brave://extensions. Turn on Developer mode (top-right), click Load unpacked, and select the extension/ folder inside your Verno install directory.',
+      code: 'chrome://extensions',
+      previewType: 'extension-load',
+    },
+    {
+      id: 'win-4',
+      number: '04',
+      title: 'Confirm Connected & start downloading',
+      body: 'Click the Verno icon in your browser toolbar and check that status shows Connected. Closing the window (X) minimizes Verno to the System Tray so links keep arriving—right-click the tray icon and choose Quit to exit fully.',
+      previewType: 'extension-popup',
+    },
+  ]
+}
 
-function StepPreview({ step }) {
+function StepPreview({ step, release }) {
   return (
     <div className="flex h-full flex-col justify-between rounded-[22px] border border-[#CAE7EE] bg-gradient-to-br from-[#EFF9FC] via-white to-[#FDF6E7] p-5 shadow-[0_18px_40px_-24px_rgba(2,132,199,0.25)] sm:p-6">
       {/* Interactive mock preview window */}
@@ -112,8 +114,8 @@ function StepPreview({ step }) {
                   VernoDownloadManagerSetup.exe
                 </div>
                 <div className="mt-2 flex items-center justify-between text-[11px] text-[#0D9488]">
-                  <span>{VERNO_DOWNLOADS.version}</span>
-                  <span>{VERNO_DOWNLOADS.installer.size}</span>
+                  <span>{release.version}</span>
+                  <span>{release.installer.size}</span>
                 </div>
               </div>
             </div>
@@ -196,11 +198,11 @@ function StepPreview({ step }) {
   )
 }
 
-export default function InstallGuide() {
+export default function InstallGuide({ release = VERNO_DOWNLOADS }) {
   const [tab, setTab] = useState('windows')
   const [activeIndex, setActiveIndex] = useState(0)
 
-  const steps = WINDOWS_STEPS
+  const steps = buildWindowsSteps(release)
   const activeStep = steps[activeIndex] || steps[0]
 
   const switchTab = (nextTab) => {
@@ -373,7 +375,7 @@ export default function InstallGuide() {
 
             {/* Interactive visual preview stage */}
             <div className="lg:col-span-6">
-              <StepPreview step={activeStep} />
+              <StepPreview step={activeStep} release={release} />
             </div>
           </Reveal>
         )}

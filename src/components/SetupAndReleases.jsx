@@ -44,9 +44,9 @@ function CopyButton({ value, label = 'Copy' }) {
   )
 }
 
-export default function SetupAndReleases() {
-  const primaryAsset = VERNO_DOWNLOADS.installer
-  const secondaryAsset = VERNO_DOWNLOADS.portable
+export default function SetupAndReleases({ release = VERNO_DOWNLOADS }) {
+  const primaryAsset = release.installer
+  const secondaryAsset = release.portable
 
   return (
     <>
@@ -114,7 +114,7 @@ export default function SetupAndReleases() {
                 </span>
               </h2>
               <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-[#456777]">
-                Verno Download Manager (VDM) {VERNO_DOWNLOADS.version} ({VERNO_DOWNLOADS.publishedAt}).
+                Verno Download Manager (VDM) {release.version} ({release.publishedAt}).
                 Free &amp; open source for Windows 10 and 11 (x64).
               </p>
 
@@ -146,12 +146,18 @@ export default function SetupAndReleases() {
                   <p className="mt-1.5 text-[13px] leading-relaxed text-[#526A76]">
                     {primaryAsset.notes}
                   </p>
-                  <div className="mt-4 flex items-center justify-between gap-2 rounded-lg border border-[#D8EBF0] bg-[#F3FAFC] px-3 py-2">
-                    <span className="truncate font-mono text-[11px] text-[#4A6B7A]">
-                      {primaryAsset.sha256}
-                    </span>
-                    <CopyButton value={primaryAsset.sha256} label="SHA" />
-                  </div>
+                  {primaryAsset.sha256 ? (
+                    <div className="mt-4 flex items-center justify-between gap-2 rounded-lg border border-[#D8EBF0] bg-[#F3FAFC] px-3 py-2">
+                      <span className="truncate font-mono text-[11px] text-[#4A6B7A]">
+                        {primaryAsset.sha256}
+                      </span>
+                      <CopyButton value={primaryAsset.sha256} label="SHA" />
+                    </div>
+                  ) : (
+                    <div className="mt-4 rounded-lg border border-[#D8EBF0] bg-[#F3FAFC] px-3 py-2 font-mono text-[11px] text-[#4A6B7A] truncate">
+                      {primaryAsset.filename}
+                    </div>
+                  )}
                 </div>
                 <a
                   href={primaryAsset.url}
@@ -176,12 +182,18 @@ export default function SetupAndReleases() {
                   <p className="mt-1.5 text-[13px] leading-relaxed text-[#526A76]">
                     {secondaryAsset.notes}
                   </p>
-                  <div className="mt-4 flex items-center justify-between gap-2 rounded-lg border border-[#D8EBF0] bg-[#F3FAFC] px-3 py-2">
-                    <span className="truncate font-mono text-[11px] text-[#4A6B7A]">
-                      {secondaryAsset.sha256}
-                    </span>
-                    <CopyButton value={secondaryAsset.sha256} label="SHA" />
-                  </div>
+                  {secondaryAsset.sha256 ? (
+                    <div className="mt-4 flex items-center justify-between gap-2 rounded-lg border border-[#D8EBF0] bg-[#F3FAFC] px-3 py-2">
+                      <span className="truncate font-mono text-[11px] text-[#4A6B7A]">
+                        {secondaryAsset.sha256}
+                      </span>
+                      <CopyButton value={secondaryAsset.sha256} label="SHA" />
+                    </div>
+                  ) : (
+                    <div className="mt-4 rounded-lg border border-[#D8EBF0] bg-[#F3FAFC] px-3 py-2 font-mono text-[11px] text-[#4A6B7A] truncate">
+                      {secondaryAsset.filename}
+                    </div>
+                  )}
                 </div>
                 <a
                   href={secondaryAsset.url}

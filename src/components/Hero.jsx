@@ -7,7 +7,7 @@ import BrightWaves from './BrightWaves'
 import GitHubIcon from './GitHubIcon'
 import SkyMist from './SkyMist'
 
-export default function Hero() {
+export default function Hero({ release = VERNO_DOWNLOADS }) {
   const imageRef = useRef(null)
 
   useEffect(() => {
@@ -73,14 +73,14 @@ export default function Hero() {
 
             <div className="hero-enter hero-enter-delay-2 mt-7 flex flex-wrap items-center justify-center gap-3">
               <a
-                href={VERNO_DOWNLOADS.installer.url}
+                href={release.installer.url}
                 className="ink-btn h-11 px-5 text-sm font-semibold"
               >
                 <Download className="h-4 w-4" />
                 <span>Windows (.exe)</span>
               </a>
               <a
-                href={VERNO_DOWNLOADS.portable.url}
+                href={release.portable.url}
                 className="aqua-btn h-11 px-5 text-sm font-semibold"
               >
                 <Download className="h-4 w-4" />
@@ -134,7 +134,7 @@ export default function Hero() {
             />
             <div>
               <div className="text-[14px] font-bold tracking-[-0.01em] text-[#0B1D26]">
-                Verno {VERNO_DOWNLOADS.version}
+                Verno {release.version}
               </div>
               <div className="text-[12px] text-[#526A76]">
                 Windows 10 &amp; 11 (x64)
@@ -143,13 +143,13 @@ export default function Hero() {
           </div>
           <div className="mt-3.5 flex items-center justify-between border-t border-[#E8F0F3] pt-3">
             <a
-              href={VERNO_DOWNLOADS.portable.url}
+              href={release.portable.url}
               className="font-mono text-[11px] font-medium text-[#0284C7] hover:text-[#0B2D3E]"
             >
               Portable .zip
             </a>
             <a
-              href={VERNO_DOWNLOADS.installer.url}
+              href={release.installer.url}
               className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0D9488] transition-colors hover:text-[#0B1D26]"
             >
               <span>Win Setup</span>
